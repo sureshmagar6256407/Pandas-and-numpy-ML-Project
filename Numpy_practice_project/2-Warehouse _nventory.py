@@ -1,11 +1,38 @@
 import numpy as np  
 
 class Warehouse : 
-    pass 
+    def __init__(self , stock , sales,restock , price , minimum_stock):
+        self.stock = stock  
+        self.sales  = sales  
+        self.restock  = restock  
+        self.price  = price  
+        self.minimum_stock  = minimum_stock  
+
+    def SalesAnalysis (self) : 
+        EP_TUS   =  np.sum(self.sales , axis= 1 , keepdims= True)
+        print(f"Every product total units sales is : \n {EP_TUS}")  
+
+        EP_ADS  = np.mean(self.sales ,axis=   0 , keepdims= True)
+        print(f"Every Product Average Daily sales is : {EP_ADS}")
+
+        three =  np.argmax(EP_TUS)
+        print(F"highest sales product is : {three}")
+
+        ED_TS = np.sum(self.sales , axis= 0 , keepdims= True)
+        print(f"Every day total sales is : {ED_TS} ")
+
+        five  = np.sum(self.sales)
+        print(f"product total units sales is : {five}")
+
+        EP_TR  = EP_TUS * self.price.reshape(-1,1)
+        print(f"Every product total revenue is : \n {EP_TR}")
+
+        seven  = np.argmax(EP_TR)
+        print(f"Highest revenue generate product is : {seven}")
+        print()
 
 
 def main () : 
-    import numpy as np
 
 # Daily available stock
     stock = np.array([
@@ -41,7 +68,10 @@ def main () :
     price = np.array([1200, 2500, 800, 5000, 1500, 3000])
 
     # Minimum stock required for each product
-    minimum_stock = np.array([200, 120, 300, 100, 250, 80])
+    minimum_stock = np.array([200, 120, 300, 100, 250, 80]) 
+
+    w  = Warehouse(stock , sales , restock , price , minimum_stock)
+    w.SalesAnalysis()
 
 if __name__ == "__main__" : 
     main()
