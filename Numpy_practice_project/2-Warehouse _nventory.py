@@ -24,16 +24,16 @@ class Warehouse :
         five  = np.sum(self.sales)
         print(f"product total units sales is : {five}")
 
-        EP_TR  = EP_TUS * self.price.reshape(-1,1)
-        print(f"Every product total revenue is : \n {EP_TR}")
+        self.EP_TR  = EP_TUS * self.price.reshape(-1,1)
+        print(f"Every product total revenue is : \n {self.EP_TR}")
 
-        seven  = np.argmax(EP_TR)
+        seven  = np.argmax(self.EP_TR)
         print(f"Highest revenue generate product is : {seven}")
         print()
 
     def InventoryAnalysis (self) : 
-        EP_AS  = np.mean(self.stock , axis= 1 , keepdims= True)
-        print(f"Every product average stock is  : \n {EP_AS}")
+        self.EP_AS  = np.mean(self.stock , axis= 1 , keepdims= True)
+        print(f"Every product average stock is  : \n {self.EP_AS}")
 
         mini  = np.min(self.stock ,axis= 1 , keepdims= True)
         print(f"Every product minimum stock is : \n {mini}")
@@ -41,15 +41,43 @@ class Warehouse :
         maxi = np.max(self.stock , axis= 1 , keepdims= True)
         print(f"Every product maximum stock is : \n {maxi}")  
 
-        last_day_stock  = self.stock[  : , -1]
-        print(f"every prdouct last day stock is :{last_day_stock}")  
+        self.last_day_stock  = self.stock[  : , -1]
+        print(f"every prdouct last day stock is :{self.last_day_stock}")  
 
         # eleven   = question is uncear  
 
-        twelve  = self.stock [   :  , 0 ]    - last_day_stock
+        twelve  = self.stock [   :  , 0 ]    - self.last_day_stock
         print(f"stock depletion : {twelve}") 
 
-        #twelve   = How to get i don't kwno  
+        #twelve   = How to get i don't kwno   
+        print() 
+
+    def AdvancedNumpy (self) :  
+        cond  =  [ 
+            self.stock <=self.minimum_stock.reshape (-1,1)  , 
+            self.stock <= self.minimum_stock.reshape(-1,1) * 1.5 
+        ]
+        choice = ["Critical" , "Low"]
+        fourteen  = np.select(cond , choice , default= "Healthy")
+        print(f"Inventory classification :  \n {fourteen}" )   
+
+        fifteen  = np.where (self.last_day_stock < self.minimum_stock)
+        print(fifteen)
+
+        sixteen = np.std(self.sales , axis= 1 , keepdims= True)
+        print(sixteen)
+
+        low_stock_positions = np.argwhere(self.stock < 100)
+        print(f"Product/day positions with stock below 100: ")
+        print(low_stock_positions)  
+
+        eighteen  = self.EP_TR  - self.EP_AS
+        print(f"sales revenue and average stock's ration is : {eighteen} \n ")
+        
+
+
+
+
         
 
 
@@ -94,6 +122,7 @@ def main () :
     w  = Warehouse(stock , sales , restock , price , minimum_stock)
     w.SalesAnalysis()
     w.InventoryAnalysis()
+    w.AdvancedNumpy()
 
 if __name__ == "__main__" : 
     main()
