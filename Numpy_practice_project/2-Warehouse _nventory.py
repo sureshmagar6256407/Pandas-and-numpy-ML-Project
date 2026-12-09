@@ -31,6 +31,27 @@ class Warehouse :
         print(f"Highest revenue generate product is : {seven}")
         print()
 
+    def InventoryAnalysis (self) : 
+        EP_AS  = np.mean(self.stock , axis= 1 , keepdims= True)
+        print(f"Every product average stock is  : \n {EP_AS}")
+
+        mini  = np.min(self.stock ,axis= 1 , keepdims= True)
+        print(f"Every product minimum stock is : \n {mini}")
+
+        maxi = np.max(self.stock , axis= 1 , keepdims= True)
+        print(f"Every product maximum stock is : \n {maxi}")  
+
+        last_day_stock  = self.stock[  : , -1]
+        print(f"every prdouct last day stock is :{last_day_stock}")  
+
+        # eleven   = question is uncear  
+
+        twelve  = self.stock [   :  , 0 ]    - last_day_stock
+        print(f"stock depletion : {twelve}") 
+
+        #twelve   = How to get i don't kwno  
+        
+
 
 def main () : 
 
@@ -72,6 +93,7 @@ def main () :
 
     w  = Warehouse(stock , sales , restock , price , minimum_stock)
     w.SalesAnalysis()
+    w.InventoryAnalysis()
 
 if __name__ == "__main__" : 
     main()
