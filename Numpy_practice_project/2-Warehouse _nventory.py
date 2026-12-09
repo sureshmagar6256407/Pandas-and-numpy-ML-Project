@@ -9,22 +9,22 @@ class Warehouse :
         self.minimum_stock  = minimum_stock  
 
     def SalesAnalysis (self) : 
-        EP_TUS   =  np.sum(self.sales , axis= 1 , keepdims= True)
-        print(f"Every product total units sales is : \n {EP_TUS}")  
+        self.EP_TUS   =  np.sum(self.sales , axis= 1 , keepdims= True)
+        print(f"Every product total units sales is : \n {self.EP_TUS}")  
 
-        EP_ADS  = np.mean(self.sales ,axis=   0 , keepdims= True)
-        print(f"Every Product Average Daily sales is : {EP_ADS}")
+        self.EP_ADS  = np.mean(self.sales ,axis=   0 , keepdims= True)
+        print(f"Every Product Average Daily sales is : {self.EP_ADS}")
 
-        three =  np.argmax(EP_TUS)
+        three =  np.argmax(self.EP_TUS)
         print(F"highest sales product is : {three}")
 
         ED_TS = np.sum(self.sales , axis= 0 , keepdims= True)
         print(f"Every day total sales is : {ED_TS} ")
 
-        five  = np.sum(self.sales)
+        five  = np.sum(self.sales)å
         print(f"product total units sales is : {five}")
 
-        self.EP_TR  = EP_TUS * self.price.reshape(-1,1)
+        self.EP_TR  = self.EP_TUS * self.price.reshape(-1,1)
         print(f"Every product total revenue is : \n {self.EP_TR}")
 
         seven  = np.argmax(self.EP_TR)
@@ -64,15 +64,38 @@ class Warehouse :
         fifteen  = np.where (self.last_day_stock < self.minimum_stock)
         print(fifteen)
 
-        sixteen = np.std(self.sales , axis= 1 , keepdims= True)
-        print(sixteen)
+        self.sixteen = np.std(self.sales , axis= 1 , keepdims= True)
+        print(self.sixteen)
 
         low_stock_positions = np.argwhere(self.stock < 100)
         print(f"Product/day positions with stock below 100: ")
         print(low_stock_positions)  
 
         eighteen  = self.EP_TR  - self.EP_AS
-        print(f"sales revenue and average stock's ration is : {eighteen} \n ")
+        print(f"sales revenue and average stock's ration is : {eighteen} \n ")  
+        print()
+
+    def RealWorld(self) :  
+        nineteen = np.flatnonzero(self.last_day_stock < self.minimum_stock)
+        if nineteen.size:
+            print("Products needing immediate restock (product number: current stock, minimum stock):")
+            for product in nineteen:
+                print(f"Product {product + 1}: {self.last_day_stock[product]}, minimum {self.minimum_stock[product]}")
+        else:
+            print("No products need immediate restocking.")
+
+        warehouse_report = np.column_stack((
+            self.EP_TUS.ravel(),
+            np.mean(self.sales, axis=1),
+            self.EP_TR.ravel(),
+            self.last_day_stock,
+            self.minimum_stock,
+            self.stock[:, 0] - self.last_day_stock,
+            self.sixteen.ravel()
+        ))
+        print("Final warehouse report (total sales, average daily sales, total revenue, final stock, minimum stock, stock depletion, sales standard deviation):")
+        print(warehouse_report)
+
         
 
 
@@ -123,6 +146,7 @@ def main () :
     w.SalesAnalysis()
     w.InventoryAnalysis()
     w.AdvancedNumpy()
+    w.RealWorld()
 
 if __name__ == "__main__" : 
     main()
