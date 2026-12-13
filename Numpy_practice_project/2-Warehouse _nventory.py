@@ -12,16 +12,16 @@ class Warehouse :
         self.EP_TUS   =  np.sum(self.sales , axis= 1 , keepdims= True)
         print(f"Every product total units sales is : \n {self.EP_TUS}")  
 
-        self.EP_ADS  = np.mean(self.sales ,axis=   0 , keepdims= True)
+        self.EP_ADS  = np.mean(self.sales ,axis=  1 , keepdims= True)
         print(f"Every Product Average Daily sales is : {self.EP_ADS}")
 
         three =  np.argmax(self.EP_TUS)
-        print(F"highest sales product is : {three}")
+        print(F"highest sales product is : {three + 1}")
 
         ED_TS = np.sum(self.sales , axis= 0 , keepdims= True)
         print(f"Every day total sales is : {ED_TS} ")
 
-        five  = np.sum(self.sales)å
+        five  = np.sum(self.sales)
         print(f"product total units sales is : {five}")
 
         self.EP_TR  = self.EP_TUS * self.price.reshape(-1,1)
@@ -44,7 +44,8 @@ class Warehouse :
         self.last_day_stock  = self.stock[  : , -1]
         print(f"every prdouct last day stock is :{self.last_day_stock}")  
 
-        # eleven   = question is uncear  
+        eleven   =  np.where(self.last_day_stock < self.minimum_stock)
+        print(eleven)
 
         twelve  = self.stock [   :  , 0 ]    - self.last_day_stock
         print(f"stock depletion : {twelve}") 
@@ -71,18 +72,16 @@ class Warehouse :
         print(f"Product/day positions with stock below 100: ")
         print(low_stock_positions)  
 
-        eighteen  = self.EP_TR  - self.EP_AS
+        eighteen  = self.EP_TR / self.EP_AS
         print(f"sales revenue and average stock's ration is : {eighteen} \n ")  
         print()
 
     def RealWorld(self) :  
-        nineteen = np.flatnonzero(self.last_day_stock < self.minimum_stock)
-        if nineteen.size:
-            print("Products needing immediate restock (product number: current stock, minimum stock):")
-            for product in nineteen:
-                print(f"Product {product + 1}: {self.last_day_stock[product]}, minimum {self.minimum_stock[product]}")
-        else:
-            print("No products need immediate restocking.")
+        restock_needed = np.maximum ( 
+            self.minimum_stock - self.last_day_stock , 
+            0
+        )   
+        print(restock_needed)
 
         warehouse_report = np.column_stack((
             self.EP_TUS.ravel(),
