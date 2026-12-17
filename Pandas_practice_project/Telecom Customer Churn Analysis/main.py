@@ -97,13 +97,13 @@ class Telecome :
             print(f"\nChurn rate by partner status:\n{self._churn_summary('Partner')}\n")
 
         tenure_group = pd.cut(
-            df["tenure"], bins=[-1, 12, 24, 48, 60, float("inf")],
+            df["TenureMonths"], bins=[-1, 12, 24, 48, 60, float("inf")],
             labels=["0-12 months", "13-24 months", "25-48 months", "49-60 months", "61+ months"],
         )
         print("Churn rate by tenure group:\n" + self._churn_summary_values(tenure_group).to_string())
 
         top_customers = df.nlargest(20, "MonthlyCharges")
-        customer_columns = [c for c in ["CustomerID", "MonthlyCharges", "tenure", "Contract", "Churn"] if c in df.columns]
+        customer_columns = [c for c in ["CustomerID", "MonthlyCharges", "TenureMonths", "Contract", "Churn"] if c in df.columns]
         print(f"\nTop 20 customers by monthly charges:\n{top_customers[customer_columns].to_string(index=False)}\n")
 
     def business_revenue_analysis(self):
