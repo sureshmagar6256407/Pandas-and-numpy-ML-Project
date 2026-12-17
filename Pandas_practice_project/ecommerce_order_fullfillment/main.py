@@ -8,8 +8,15 @@ class Ecommerce :
     def data_understanding(self) : 
         print(self.df.head(10))  
         print()
-        print(self.df.tail(10))
-        
+        print(self.df.tail(10))  
+        print()
+        print(self.df.describe())
+        print()
+        print(self.df.info()) 
+        print()
+        print(self.df.shape)  
+        print()
+        print(self.df.columns)
 
 
 
