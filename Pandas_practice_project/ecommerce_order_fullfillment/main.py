@@ -17,26 +17,42 @@ class Ecommerce :
         print(self.df.shape)  
         print()
         print(self.df.columns)  
-        print()
+        print() 
 
     def  data_cleaning (self) :   
         print(f"checking the duplicated value : {self.df.duplicated().sum()}")
         self.df.drop_duplicates(inplace= True)
         print(f"after droping the duplicated value : {self.df.duplicated().sum()}")
         print()
-        print(f"missing values are : {self.df.isna().sum()}")
+        print(f"missing values are : {self.df.isnull().sum()}")
         print()  
 
         #making the format correctly  
         str_cols = self.df.select_dtypes (include =["object" , "string"]).columns  
         for col  in str_cols : 
-            self.df[col]  = self.df[col].str.strip().str.lower()       
+            self.df[col]  = self.df[col].astype("string").str.strip().str.capitalize()       
 
         #making the intger correctly  
         num_col = self.df.select_dtypes (include = ["number"]).columns  
         for col in num_col : 
-            self.df[col] = pd.to_numeric(self.df[col] , errors="coerce")
+            self.df[col] = pd.to_numeric(self.df[col] , errors="coerce")  
+
+        self.df.loc[self.df["Units"] < 0  , "Units" ]   =  0  
+        self.df.loc[self.df["ShippingFee"] < 0,"ShippingFee"]  =  0   
+        self.df.loc[self.df["DiscountPercent"] > 100 , "DiscountPercent"] = 0        
+
+        self.df.fillna ( 
+            {"City" : "Unknown" ,
+            "PaymentMethod" : "Unknown"}   , 
+            inplace = True  , 
+            
+        )  
+
+        print(f"after filling the missing values : {self.df.isnull().sum()}" )
+        print(self.df["PaymentMethod"].unique())
         
+
+
 
 
 def main () : 
