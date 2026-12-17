@@ -30,7 +30,12 @@ class Ecommerce :
         #making the format correctly  
         str_cols = self.df.select_dtypes (include =["object" , "string"]).columns  
         for col  in str_cols : 
-            self.df[col]  = self.df[col].str.strip().str.lower()    
+            self.df[col]  = self.df[col].str.strip().str.lower()       
+
+        #making the intger correctly  
+        num_col = self.df.select_dtypes (include = ["number"]).columns  
+        for col in num_col : 
+            self.df[col] = pd.to_numeric(self.df[col] , errors="coerce")
         
 
 
