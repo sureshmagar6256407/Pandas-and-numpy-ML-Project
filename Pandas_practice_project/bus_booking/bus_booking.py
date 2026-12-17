@@ -2,7 +2,7 @@ import pandas as pd
 import  numpy as np  
 
 
-df  = pd.read_csv("Pandas_practice_project/bus_booking_5000_raw.csv" , encoding="utf-8")
+df  = pd.read_csv("bus_booking_5000_raw.csv" , encoding="latin1")
 
 
 "--------- data analysing ------------------"
