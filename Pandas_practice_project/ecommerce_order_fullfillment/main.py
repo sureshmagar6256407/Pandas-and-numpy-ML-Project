@@ -6,6 +6,7 @@ class Ecommerce :
         self.df =df
 
     def data_understanding(self) : 
+        print("==========data understanding==========") 
         print(self.df.head(10))  
         print()
         print(self.df.tail(10))  
@@ -19,7 +20,8 @@ class Ecommerce :
         print(self.df.columns)  
         print() 
 
-    def  data_cleaning (self) :   
+    def  data_cleaning (self) :    
+        print("================data cleaning=================")
         print(f"checking the duplicated value : {self.df.duplicated().sum()}")
         self.df.drop_duplicates(inplace= True)
         print(f"after droping the duplicated value : {self.df.duplicated().sum()}")
@@ -54,28 +56,28 @@ class Ecommerce :
         
 
         print(f"after filling the missing values :  \n {self.df.isnull().sum().sum()}" )
+        print()
 
-    def business_performance(self) : 
+    def business_performance(self) :  
+        print("===========business performance===============")
         total_orders = self.df["OrderID"].nunique()
 
-        if "TotalAmount" in self.df.columns:
-            total_sales = self.df["TotalAmount"].sum()
-        elif {"Units", "UnitPrice", "DiscountPercent", "ShippingFee"}.issubset(self.df.columns):
-            discounted_sales = (
-                self.df["Units"]
-                * self.df["UnitPrice"]
-                * (1 - self.df["DiscountPercent"] / 100)
-            )
-            total_sales = (discounted_sales + self.df["ShippingFee"]).sum()
-        else:
-            total_sales = 0
+        total_sales     = self.df["OrderAmount"].nunique()
 
         print(f"Total orders: {total_orders}")
-        print(f"Total sales: {total_sales:,.2f}")
+        print(f"Total sales: {total_sales:,.2f}")  
 
-        
+        product_higestsales  = self.df.groupby("ProductCategory")["OrderAmount"].sum().idxmax()  
+        print(f"Product higest sales is : {product_higestsales}") 
 
+        highest_city_order   = self.df.groupby("City")["OrderID"].count().idxmax()
+        print(f"highest order city : {highest_city_order}")   
 
+        lovable_saleschannel  = self.df["SalesChannel"].max()
+        print(f"lovable sales channel is : {lovable_saleschannel}")
+
+        lovable_paymentmethod  = self.df["PaymentMethod"].max()
+        print(lovable_paymentmethod)
 
 
 def main () : 
