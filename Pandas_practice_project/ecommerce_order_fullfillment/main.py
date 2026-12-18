@@ -43,13 +43,18 @@ class Ecommerce :
 
         self.df.fillna ( 
             {"City" : "Unknown" ,
-            "PaymentMethod" : "Unknown"}   , 
-            inplace = True  , 
-            
+            "PaymentMethod" : "Unknown",  
+            "ActualDeliveryDays" : self.df["ActualDeliveryDays"].median()  ,
+            "DeliveredOnTime" : 0    , 
+            "CustomerRating" : round(self.df["CustomerRating"].mean() , 0) , 
+            "ReturnReason" : "Unknown" , 
+            "CancellationReason" : "Unknown"}   , 
+            inplace = True   
         )  
+        
 
-        print(f"after filling the missing values : {self.df.isnull().sum()}" )
-        print(self.df["PaymentMethod"].unique())
+        print(f"after filling the missing values : {self.df.isnull().sum().sum()}" )
+
         
 
 
