@@ -53,7 +53,25 @@ class Ecommerce :
         )  
         
 
-        print(f"after filling the missing values : {self.df.isnull().sum().sum()}" )
+        print(f"after filling the missing values :  \n {self.df.isnull().sum().sum()}" )
+
+    def business_performance(self) : 
+        total_orders = self.df["OrderID"].nunique()
+
+        if "TotalAmount" in self.df.columns:
+            total_sales = self.df["TotalAmount"].sum()
+        elif {"Units", "UnitPrice", "DiscountPercent", "ShippingFee"}.issubset(self.df.columns):
+            discounted_sales = (
+                self.df["Units"]
+                * self.df["UnitPrice"]
+                * (1 - self.df["DiscountPercent"] / 100)
+            )
+            total_sales = (discounted_sales + self.df["ShippingFee"]).sum()
+        else:
+            total_sales = 0
+
+        print(f"Total orders: {total_orders}")
+        print(f"Total sales: {total_sales:,.2f}")
 
         
 
@@ -66,6 +84,7 @@ def main () :
     e1 = Ecommerce(df) 
     e1.data_understanding()
     e1.data_cleaning()
+    e1.business_performance()
 
 if __name__ == "__main__" : 
     main()
