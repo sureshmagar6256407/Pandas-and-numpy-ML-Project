@@ -6,8 +6,30 @@ class RestockRecommendation  :
         self.available_rooms  = available_rooms  
         self.room_price = room_price  
         self.maintenance_cost = maintenance_cost  
-        self.minimum_available = minimum_available 
+        self.minimum_available = minimum_available   
 
+    def Booking_Analysis (self) : 
+        one  = np.sum(self.bookings , axis= 1  , keepdims= True)
+        print(f"total bookings per room category is : \n  {one}")  
+
+        two = np.mean(self.bookings , axis= 0 , keepdims= True)
+        print(f"average daily bookings per category is  : \n {two}")
+
+        third  = np.max(one ,  axis=  0 )
+        print(f"the category with the highest total bookings is : {third} and the room is : {np.argmax(one ,axis= 0) + 1}")
+
+        four   =  np.sum(self.bookings , axis= 0 , keepdims= True)
+        print(f"total bookings per day is : {four}")
+
+        five   = np.sum(self.bookings)
+        print(f"the overall total bookings is {five}")
+
+        six  = np.max(self.bookings)   
+        six1 = np.argmax(self.bookings)
+        print(f"he highest booking count is {six} and its position is {six1}")  
+
+        seven  = np.argmax(four , axis=  1)
+        print(f"{seven + 1} day had the highest total bookings")
 
 
 
@@ -47,6 +69,7 @@ def main():
     minimum_available = np.array([10, 12, 5, 15, 8, 20])  
 
     RR  = RestockRecommendation(bookings , available_rooms , room_price , maintenance_cost , minimum_available)
+    RR.Booking_Analysis()
     
     
     
